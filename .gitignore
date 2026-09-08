@@ -26,6 +26,9 @@ pnpm-debug.log*
 # claude code
 .claude/
 
+# generated codebase knowledge graph
+.codebase-memory/
+
 # audit reports
 ACTION-PLAN.md
 FULL-AUDIT-REPORT.md
