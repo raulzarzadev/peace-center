@@ -1,0 +1,140 @@
+---
+import {
+  BEACH_RENTALS_DATA,
+  getLangFromUrl,
+  useTranslations,
+  CONTACT_DATA,
+} from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const rentals = BEACH_RENTALS_DATA[lang];
+---
+
+<section
+  id="rentals"
+  class="scroll-mt-20 bg-[#f4efe6] py-16 sm:py-20"
+  data-whatsapp-number={CONTACT_DATA.whatsappNumber}
+  data-lang={lang}
+  data-empty-selection={t("rentals.whatsapp_empty")}
+  data-date-error={t("rentals.form.error")}
+  data-selected-label={t("rentals.selected")}
+  data-select-label={t("rentals.select")}
+  data-duration-single={t("rentals.form.duration_single")}
+  data-duration-plural={t("rentals.form.duration_plural")}
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-teal-700">{t("rentals.eyebrow")}</p>
+      <h2 class="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">{t("rentals.title")}</h2>
+      <p class="mt-3 text-lg leading-relaxed text-stone-600">{t("rentals.subtitle")}</p>
+    </div>
+
+    <form id="rentals-form" class="mx-auto mt-9 grid max-w-5xl gap-5 rounded-2xl border border-stone-200 bg-white p-5 lg:grid-cols-[1.2fr_0.8fr_1.4fr] lg:p-6">
+      <div>
+        <label for="rentals-date" class="text-sm font-bold text-stone-900">{t("rentals.form.date")}</label>
+        <input id="rentals-date" name="date" type="date" required class="mt-2 block min-h-12 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 text-base text-stone-800 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30 motion-reduce:transition-none" />
+      </div>
+      <div>
+        <label for="rentals-duration" class="text-sm font-bold text-stone-900">{t("rentals.form.duration")}</label>
+        <select id="rentals-duration" name="duration" class="mt-2 block min-h-12 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 text-base text-stone-800 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30 motion-reduce:transition-none">
+          {[1, 2, 3, 4, 5].map((days) => <option value={days}>{days} {days === 1 ? t("rentals.form.duration_single") : t("rentals.form.duration_plural")}</option>)}
+          <option value="6plus">6+ {t("rentals.form.duration_plural")}</option>
+        </select>
+      </div>
+      <div>
+        <label for="rentals-guests" class="text-sm font-bold text-stone-900">{t("rentals.form.guests")}</label>
+        <select id="rentals-guests" name="guests" class="mt-2 block min-h-12 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 text-base text-stone-800 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/30 motion-reduce:transition-none">
+          <option value="">{t("rentals.form.guests_placeholder")}</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6plus">6+</option>
+        </select>
+      </div>
+    </form>
+
+    <div class="mx-auto mt-10 max-w-5xl">
+      <div class="mb-5 text-center">
+        <h3 class="text-2xl font-bold text-stone-900">{t("rentals.catalog.title")}</h3>
+        <p class="mt-2 text-stone-600">{t("rentals.catalog.subtitle")}</p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {rentals.map((rental) => (
+          <label class="rental-card flex min-h-24 cursor-pointer items-center gap-4 rounded-2xl border border-stone-200 bg-white p-4 transition hover:border-teal-400 hover:bg-teal-50 focus-within:ring-2 focus-within:ring-teal-600 focus-within:ring-offset-2 motion-reduce:transition-none">
+            <input type="checkbox" class="rental-checkbox sr-only" value={rental.id} data-title={rental.title} />
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-2xl" aria-hidden="true">{rental.icon}</span>
+            <span class="min-w-0 flex-1"><span class="block font-bold text-stone-900">{rental.title}</span><span class="rental-select-label mt-1 block text-sm text-stone-600">{t("rentals.select")}</span></span>
+            <span class="rental-check flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-stone-300 text-xs font-bold text-white" aria-hidden="true">✓</span>
+          </label>
+        ))}
+      </div>
+      <div class="mx-auto mt-7 flex max-w-3xl flex-col gap-4 rounded-2xl bg-teal-800 p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <p id="rentals-selection-status" class="text-sm leading-relaxed text-teal-50" role="status" aria-live="polite">{t("rentals.whatsapp_empty")}</p>
+        <button id="rentals-whatsapp" type="button" class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-bold text-teal-800 transition hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-800 active:translate-y-px motion-reduce:transition-none motion-reduce:active:translate-y-0">{t("rentals.whatsapp")}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const rentalsSection = document.getElementById("rentals");
+  const rentalsForm = document.getElementById("rentals-form");
+  const rentalsDate = document.getElementById("rentals-date");
+  const rentalsSelectionStatus = document.getElementById("rentals-selection-status");
+  const rentalsWhatsapp = document.getElementById("rentals-whatsapp");
+  const rentalCheckboxes = Array.from(document.querySelectorAll<HTMLInputElement>(".rental-checkbox"));
+  const locale = rentalsSection?.dataset.lang === "en" ? "en-US" : "es-MX";
+  const whatsappNumber = rentalsSection?.dataset.whatsappNumber ?? "";
+
+  if (rentalsDate instanceof HTMLInputElement) {
+    const today = new Date();
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    rentalsDate.min = today.toISOString().split("T")[0];
+  }
+
+  const getSelectedRentals = () => rentalCheckboxes.filter((checkbox) => checkbox.checked).map((checkbox) => checkbox.dataset.title ?? checkbox.value);
+  const updateSelectionState = () => {
+    const selected = getSelectedRentals();
+    if (rentalsSelectionStatus) rentalsSelectionStatus.textContent = selected.length === 0 ? rentalsSection?.dataset.emptySelection ?? "" : locale === "es-MX" ? `${selected.length} artículo(s) seleccionado(s).` : `${selected.length} item(s) selected.`;
+    rentalCheckboxes.forEach((checkbox) => {
+      const card = checkbox.closest(".rental-card");
+      const label = card?.querySelector(".rental-select-label");
+      const check = card?.querySelector(".rental-check");
+      card?.classList.toggle("border-teal-600", checkbox.checked);
+      card?.classList.toggle("bg-teal-50", checkbox.checked);
+      check?.classList.toggle("border-teal-700", checkbox.checked);
+      check?.classList.toggle("bg-teal-700", checkbox.checked);
+      if (label) label.textContent = checkbox.checked ? rentalsSection?.dataset.selectedLabel ?? "" : rentalsSection?.dataset.selectLabel ?? "";
+    });
+  };
+
+  rentalCheckboxes.forEach((checkbox) => checkbox.addEventListener("change", updateSelectionState));
+  rentalsWhatsapp?.addEventListener("click", () => {
+    const selected = getSelectedRentals();
+    const date = rentalsDate instanceof HTMLInputElement ? rentalsDate.value : "";
+    if (!date) {
+      rentalsDate?.focus();
+      if (rentalsSelectionStatus) rentalsSelectionStatus.textContent = rentalsSection?.dataset.dateError ?? "";
+      return;
+    }
+    if (selected.length === 0 || !rentalsForm || !whatsappNumber) {
+      if (rentalsSelectionStatus) rentalsSelectionStatus.textContent = rentalsSection?.dataset.emptySelection ?? "";
+      return;
+    }
+    const formData = new FormData(rentalsForm);
+    const guests = String(formData.get("guests") ?? "");
+    const duration = String(formData.get("duration") ?? "1");
+    const formattedDate = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(`${date}T12:00:00`));
+    const guestsLabel = guests === "6plus" ? "6+" : guests;
+    const durationLabel = `${duration === "6plus" ? "6+" : duration} ${duration === "1" ? rentalsSection?.dataset.durationSingle : rentalsSection?.dataset.durationPlural}`;
+    const requestedItems = selected.map((item) => `• ${item}`).join("\n");
+    const guestsLine = guestsLabel ? `\n👥 *Personas:* ${guestsLabel}` : "";
+    const message = locale === "es-MX"
+      ? `Hola 👋\n\n*Solicitud de renta de playa*\n\n📅 *Inicio:* ${formattedDate}\n⏱️ *Duración:* ${durationLabel}${guestsLine}\n\n🏖️ *Equipo solicitado:*\n${requestedItems}\n\n¿Me confirmas disponibilidad?`
+      : `Hello 👋\n\n*Beach gear rental request*\n\n📅 *Start date:* ${formattedDate}\n⏱️ *Duration:* ${durationLabel}${guestsLine}\n\n🏖️ *Requested gear:*\n${requestedItems}\n\nCould you confirm availability?`;
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  });
+</script>

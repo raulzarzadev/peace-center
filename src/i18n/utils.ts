@@ -5,7 +5,6 @@ import areasImg from "../assets/IMG_4469.webp";
 import vanImg from "../assets/van.webp";
 import jeepRental from "../assets/jeep-cherokee.webp";
 import sandBoard from "../assets/sandboard-jeep-dunas.webp";
-import beachStuffs from "../assets/beach-stuffs.webp";
 
 // For recommendations, we were using unsplash links. Let's keep using them or defined objects. Here I will use the data structure.
 
@@ -32,6 +31,7 @@ export const UI = {
 		"nav.services": "Servicios",
 		"nav.recommendations": "Recomendaciones",
 		"nav.transport": "Transporte",
+		"nav.rentals": "Rentals",
 		"nav.contact": "Contacto",
 		"nav.book": "Reservar",
 		"nav.checkin": "Registrar Entrada",
@@ -50,6 +50,7 @@ export const UI = {
 		"hero.nav_airbnb": "Airbnb",
 		"hero.nav_tours": "Rentas & Tours",
 		"hero.nav_recommendations": "Recomendaciones",
+		"hero.nav_rentals": "Rentals",
 		"services.title": "Nuestros Servicios",
 		"services.subtitle": "Todo lo que necesitas para una estancia placentera.",
 		"services.airbnb_title": "Reserva en Airbnb",
@@ -59,6 +60,26 @@ export const UI = {
 			"Complementa tu viaje con nuestras experiencias exclusivas.",
 		"tours.view_more": "Ver más",
 		"tours.view_less": "Ver menos",
+		"rentals.eyebrow": "Un día perfecto junto al mar",
+		"rentals.title": "Renta de equipo de playa",
+		"rentals.subtitle": "Elige fecha y equipo. Confirmamos disponibilidad por WhatsApp.",
+		"rentals.form.guests": "¿Para cuántas personas es?",
+		"rentals.form.guests_placeholder": "Selecciona una opción",
+		"rentals.form.guests_small": "1–2 personas",
+		"rentals.form.guests_medium": "3–5 personas",
+		"rentals.form.guests_large": "6 o más personas",
+		"rentals.form.date": "¿Qué día necesitas el equipo?",
+		"rentals.form.duration": "¿Cuántos días?",
+		"rentals.form.duration_single": "día",
+		"rentals.form.duration_plural": "días",
+		"rentals.form.error": "Elige la fecha para continuar.",
+		"rentals.catalog.title": "¿Qué quieres rentar?",
+		"rentals.catalog.subtitle":
+			"Selecciona los artículos que necesitas.",
+		"rentals.select": "Agregar",
+		"rentals.selected": "Agregado",
+		"rentals.whatsapp": "Enviar por WhatsApp",
+		"rentals.whatsapp_empty": "Elige al menos un artículo.",
 		"recommendations.title": "Descubre La Paz",
 		"recommendations.subtitle":
 			"Nuestras recomendaciones favoritas para tu visita.",
@@ -106,6 +127,7 @@ export const UI = {
 		"nav.services": "Services",
 		"nav.recommendations": "Recommendations",
 		"nav.transport": "Transportation",
+		"nav.rentals": "Rentals",
 		"nav.contact": "Contact",
 		"nav.book": "Book Now",
 		"nav.checkin": "Check In",
@@ -124,6 +146,7 @@ export const UI = {
 		"hero.nav_airbnb": "Airbnb",
 		"hero.nav_tours": "Rentals & Tours",
 		"hero.nav_recommendations": "Recommendations",
+		"hero.nav_rentals": "Beach Rentals",
 		"services.title": "Our Services",
 		"services.subtitle": "Everything you need for a pleasant stay.",
 		"services.airbnb_title": "Book on Airbnb",
@@ -132,6 +155,26 @@ export const UI = {
 		"tours.subtitle": "Enhance your trip with our exclusive experiences.",
 		"tours.view_more": "View More",
 		"tours.view_less": "View Less",
+		"rentals.eyebrow": "A perfect day by the sea",
+		"rentals.title": "Beach Gear Rental",
+		"rentals.subtitle": "Choose a date and your gear. We confirm availability via WhatsApp.",
+		"rentals.form.guests": "How many people is it for?",
+		"rentals.form.guests_placeholder": "Select an option",
+		"rentals.form.guests_small": "1–2 people",
+		"rentals.form.guests_medium": "3–5 people",
+		"rentals.form.guests_large": "6 or more people",
+		"rentals.form.date": "What day do you need the gear?",
+		"rentals.form.duration": "How many days?",
+		"rentals.form.duration_single": "day",
+		"rentals.form.duration_plural": "days",
+		"rentals.form.error": "Choose a date to continue.",
+		"rentals.catalog.title": "What would you like to rent?",
+		"rentals.catalog.subtitle":
+			"Select the items you need.",
+		"rentals.select": "Add",
+		"rentals.selected": "Added",
+		"rentals.whatsapp": "Send via WhatsApp",
+		"rentals.whatsapp_empty": "Choose at least one item.",
 		"recommendations.title": "Discover La Paz",
 		"recommendations.subtitle": "Our favorite recommendations for your visit.",
 		"recommendations.todo": "To Do",
@@ -185,13 +228,6 @@ export const AIRBNB_ROOM_IDS = [
 
 export const TOURS_DATA = {
 	es: [
-		{
-			title: "Renta de Equipo de Playa",
-			description:
-				"Todo lo necesario para un día perfecto: sombrillas, sillas, hieleras y más.",
-			icon: "sun",
-			image: beachStuffs.src,
-		},
 		{
 			title: "Renta de Auto",
 			description:
@@ -295,13 +331,6 @@ export const TOURS_DATA = {
 	],
 	en: [
 		{
-			title: "Beach Gear Rental",
-			description:
-				"Everything you need for a perfect day: umbrellas, chairs, coolers, and more.",
-			icon: "sun",
-			image: beachStuffs.src,
-		},
-		{
 			title: "Car Rental",
 			description:
 				"Move freely around La Paz and its surroundings in our reliable vehicles.",
@@ -400,6 +429,97 @@ export const TOURS_DATA = {
 			icon: "bike-food",
 			image:
 				"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=2581&auto=format&fit=crop",
+		},
+	],
+};
+
+export const BEACH_RENTALS_DATA = {
+	es: [
+		{
+			id: "chairs",
+			title: "Sillas de playa",
+			description: "Descansa con comodidad durante tu día junto al mar.",
+			icon: "🪑",
+			recommendedFor: ["beach", "picnic", "camping"],
+		},
+		{
+			id: "umbrellas",
+			title: "Sombrillas",
+			description: "Sombra fresca para disfrutar la playa durante más tiempo.",
+			icon: "⛱️",
+			recommendedFor: ["beach", "picnic"],
+		},
+		{
+			id: "coolers",
+			title: "Hieleras",
+			description: "Mantén tus bebidas y alimentos fríos durante la aventura.",
+			icon: "🧊",
+			recommendedFor: ["beach", "picnic", "camping"],
+		},
+		{
+			id: "mats",
+			title: "Tapetes de playa",
+			description: "Una superficie cómoda para sentarte, descansar o hacer picnic.",
+			icon: "🧺",
+			recommendedFor: ["beach", "camping"],
+		},
+		{
+			id: "tents",
+			title: "Carpas",
+			description: "Un espacio práctico para protegerte del sol y descansar.",
+			icon: "⛺",
+			recommendedFor: ["camping"],
+		},
+		{
+			id: "tables",
+			title: "Mesitas",
+			description: "La base perfecta para tu picnic, bebidas y accesorios.",
+			icon: "🧺",
+			recommendedFor: ["picnic", "camping"],
+		},
+	],
+	en: [
+		{
+			id: "chairs",
+			title: "Beach chairs",
+			description: "Relax comfortably during your day by the sea.",
+			icon: "🪑",
+			recommendedFor: ["beach", "picnic", "camping"],
+		},
+		{
+			id: "umbrellas",
+			title: "Beach umbrellas",
+			description: "Cool shade so you can enjoy the beach for longer.",
+			icon: "⛱️",
+			recommendedFor: ["beach", "picnic"],
+		},
+		{
+			id: "coolers",
+			title: "Coolers",
+			description: "Keep your drinks and food cold during the adventure.",
+			icon: "🧊",
+			recommendedFor: ["beach", "picnic", "camping"],
+		},
+		{
+			id: "mats",
+			title: "Beach mats",
+			description: "A comfortable surface for sitting, relaxing, or picnicking.",
+			icon: "🧺",
+			recommendedFor: ["beach", "camping"],
+		},
+		{
+			id: "tents",
+			title: "Tents",
+			description: "A practical space to protect you from the sun and rest.",
+			icon: "⛺",
+			recommendedFor: ["camping"],
+		},
+		{
+			id: "tables",
+			title: "Small tables",
+			description: "The perfect base for your picnic, drinks, and accessories.",
+			icon: "🧺",
+			recommendedFor: ["picnic", "camping"],
 		},
 	],
 };

@@ -62,5 +62,10 @@ export default defineConfig({
 	},
 	vite: {
 		plugins: [tailwindcss()],
+		server: {
+			watch: {
+				ignored: ["**/.codebase-memory/**"],
+			},
+		},
 	},
 });
