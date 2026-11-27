@@ -12,12 +12,13 @@ export const LANGUAGES = {
 	es: "Español",
 	en: "English",
 };
-const currentPhone = "6121539390";
+const currentPhone = "+52 1 612 161 3236";
+const whatsappNumber = currentPhone.replace(/\D/g, "");
 
 export const CONTACT_DATA = {
-	phone: `+52 ${currentPhone}`,
-	whatsappNumber: `52${currentPhone}`,
-	whatsapp: `https://wa.me/52${currentPhone}`,
+	phone: currentPhone,
+	whatsappNumber,
+	whatsapp: `https://wa.me/${whatsappNumber}`,
 	instagram: "https://www.instagram.com/peacecenterlpz",
 	instagramHandle: "@peacecenterlpz",
 	email: "info@peacecenter.mx",
